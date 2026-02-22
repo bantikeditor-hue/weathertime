@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #0a162e 0%, #1a2b52 50%, #3a527a 100%);
+  position: relative;
+}
+
+/* Плывущие облака */
+.clouds {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 200px / 100px;
+  opacity: 0.8;
+  filter: blur(12px);
+  box-shadow: 0 0 60px rgba(255,255,255,0.9);
+  animation: drift linear infinite;
+}
+
+.cloud:nth-child(1) { width: 340px; height: 110px; top: 8%; left: -400px; animation-duration: 120s; }
+.cloud:nth-child(2) { width: 460px; height: 140px; top: 14%; left: -500px; animation-duration: 160s; animation-delay: -25s; }
+.cloud:nth-child(3) { width: 260px; height: 85px;  top: 20%; left: -320px; animation-duration: 100s; animation-delay: -70s; }
+.cloud:nth-child(4) { width: 380px; height: 120px; top: 5%;  left: -420px; animation-duration: 140s; animation-delay: -10s; }
+.cloud:nth-child(5) { width: 240px; height: 75px;  top: 28%; left: -340px; animation-duration: 180s; animation-delay: -45s; }
+
+@keyframes drift {
+  0%   { transform: translateX(-200px); }
+  100% { transform: translateX(calc(100vw + 700px)); }
+}
+
+/* Солнце (слабо видно) */
+.sun {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #ffd700 30%, transparent 60%);
+  border-radius: 50%;
+  box-shadow: 0 0 120px #ffd700, 0 0 240px #ff8800;
+  opacity: 0.6;
+  filter: blur(8px);
+  z-index: 2;
+}
+
+/* Погода */
+.weather {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.8);
+}
+
+.city {
+  font-size: 5.5rem;
+  font-weight: 300;
+  letter-spacing: 6px;
+  margin-bottom: 0.2rem;
+}
+
+.temp {
+  font-size: 14rem;
+  font-weight: 900;
+  line-height: 0.75;
+  margin: 0;
+}
+
+.feels {
+  font-size: 2.6rem;
+  opacity: 0.95;
+  margin: 1.2rem 0 2.8rem;
+}
+
+.desc {
+  font-size: 2.8rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.details {
+  font-size: 1.6rem;
+  opacity: 0.9;
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+/* Снег — густой, с метелью */
+.snow {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.92;
+  animation: fall linear infinite;
+  box-shadow: 0 0 10px rgba(255,255,255,1);
+}
+
+@keyframes fall {
+  0% { transform: translateY(-150vh) translateX(0) rotate(0deg); }
+  100% { transform: translateY(150vh) translateX(var(--drift)) rotate(1440deg); }
+}
